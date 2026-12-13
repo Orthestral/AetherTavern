@@ -2033,6 +2033,8 @@ def _ext_from_mime(mime: str) -> str | None:
         "image/jpg": "jpg",
         "image/gif": "gif",
         "image/webp": "webp",
+        "image/avif": "avif",
+        "image/jxl": "jxl"
     }.get(mime.lower())
 
 

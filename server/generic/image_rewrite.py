@@ -55,6 +55,10 @@ def _ext_from_data_mime(mime: str) -> str:
         return "webp"
     if mime == "image/gif":
         return "gif"
+    if mime == "image/avif":
+        return "avif"
+    if mime == "image/jxl":
+        return "jxl"
     return "bin"
 
 

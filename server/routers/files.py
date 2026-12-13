@@ -93,7 +93,11 @@ def sniff_image(data: bytes) -> tuple[str, str]:
         return "webp", "image/webp"
     if data[:4] == b"\x00\x00\x01\x00" or data[:4] == b"\x00\x00\x02\x00":
         return "ico", "image/x-icon"
-    raise HTTPException(400, "Unsupported image format (PNG/JPEG/WEBP/GIF only).")
+    if data[8:12] in [b'avif', b'avis']:
+        return "avif", "image/avif"
+    if data.startswith(b"\xFF\x0A") or data.startswith(b"\x00\x00\x00\x0C\x4A\x58\x4C\x20\x0D\x0A\x87\x0A"):
+        return "jxl", "image/jxl"
+    raise HTTPException(400, "Unsupported image format (PNG/JPEG/WEBP/GIF/AVIF/JXL only).")
 
 
 def sniff_dimensions(data: bytes) -> tuple[int, int] | None:
